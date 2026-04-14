@@ -1,4 +1,4 @@
-# Nova Poshta Ukraine — Divisions Export
+# Nova Poshta Ukraine - Divisions Export
 
 Скрипт завантажує актуальний список **усіх відділень Нової Пошти на території України** з офіційного API та зберігає дані у відформатований Excel-файл.
 
@@ -37,7 +37,6 @@
 
 ## Вимоги
 
-- Python 3.8+
 - Бібліотеки:
 
 ```bash
