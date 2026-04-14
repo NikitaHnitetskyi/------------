@@ -5,7 +5,7 @@ import pandas as pd
 from openpyxl.styles import Font, PatternFill, Alignment
 
 
-print("Крок 1: Отримуємо посилання на архів...")
+print("Отримуємо посилання на архів")
 resp = requests.get(
     "https://api.novapost.com/divisions/versions",
     headers={"Accept-Language": "uk"},
@@ -17,14 +17,14 @@ archive_url = versions["base_version"]["url"]
 print(f"  Архів: {archive_url}")
 
 
-print("Крок 2: Завантажуємо архів (може зайняти хвилину)...")
+print("Завантажуємо архів")
 gz_resp = requests.get(archive_url, timeout=120)
 gz_resp.raise_for_status()
 data = json.loads(gzip.decompress(gz_resp.content))
 
 
 if isinstance(data, dict):
-    print(f"  Структура відповіді (ключі): {list(data.keys())}")
+    print(f"  Структура відповіді: {list(data.keys())}")
     
     for key, val in data.items():
         if isinstance(val, list):
@@ -38,12 +38,12 @@ if isinstance(data, dict):
 print(f"  Всього відділень у архіві: {len(data)}")
 
 
-print("Крок 3: Фільтруємо по Україні (UA)...")
+print("Фільтруємо по Україні (UA)")
 ua_divisions = [d for d in data if d.get("countryCode") == "UA"]
 print(f"  Відділень в Україні: {len(ua_divisions)}")
 
 
-print("Крок 4: Формуємо таблицю...")
+print("Формуємо таблицю")
 
 DAY_MAP = {
     "monday": "Пн", "tuesday": "Вт", "wednesday": "Ср",
@@ -86,7 +86,7 @@ for d in ua_divisions:
 df = pd.DataFrame(rows)
 
 
-print("Крок 5: Зберігаємо в Excel...")
+print("Зберігаємо в Excel")
 output_file = "nova_poshta_ukraine.xlsx"
 
 with pd.ExcelWriter(output_file, engine="openpyxl") as writer:
